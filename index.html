@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#fff4f8" />
+  <title>For Sugar Ball 💗</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap');
+    :root{--ink:#563c52;--muted:#8d7188;--pink:#f5a9c5;--rose:#e985aa;--cream:#fff8f7;--lilac:#e9ddfa;--line:rgba(130,83,117,.13);--shadow:0 22px 70px rgba(144,91,128,.13)}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;color:var(--ink);font-family:'DM Sans',sans-serif;background:radial-gradient(ellipse at 10% 10%,#ffe2ed 0,transparent 36%),radial-gradient(ellipse at 90% 28%,#eee3ff 0,transparent 34%),linear-gradient(145deg,#fff8f7,#fff1f6 52%,#f8f2ff);overflow-x:hidden}
+    button{font:inherit;cursor:pointer}a{color:inherit}.ambient{position:fixed;inset:0;pointer-events:none;z-index:-1;overflow:hidden}.orb{position:absolute;border-radius:50%;filter:blur(2px);opacity:.55;animation:drift 13s ease-in-out infinite alternate}.orb.one{width:240px;height:240px;background:#ffd5e5;top:12%;left:-100px}.orb.two{width:300px;height:300px;background:#e6d8ff;right:-130px;top:48%;animation-delay:-4s}.orb.three{width:160px;height:160px;background:#ffe8c9;bottom:-65px;left:38%;animation-delay:-7s}
+    @keyframes drift{to{transform:translate(35px,-35px) scale(1.12)}}@keyframes float{0%,100%{transform:translateY(0) rotate(-5deg)}50%{transform:translateY(-13px) rotate(5deg)}}@keyframes rise{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:translateY(0)}}@keyframes pulse{50%{transform:scale(1.12)}}@keyframes twinkle{0%,100%{opacity:.25;transform:scale(.8)}50%{opacity:1;transform:scale(1.2)}}
+    .topbar{position:fixed;top:0;left:0;right:0;z-index:10;display:flex;justify-content:space-between;align-items:center;padding:16px clamp(18px,5vw,70px);backdrop-filter:blur(16px);background:rgba(255,248,250,.68);border-bottom:1px solid rgba(255,255,255,.65)}
+    .brand{font-family:'Playfair Display',serif;font-weight:600;letter-spacing:.02em}.top-actions{display:flex;gap:10px}.pill{border:1px solid var(--line);border-radius:999px;padding:10px 15px;background:rgba(255,255,255,.68);color:var(--ink);font-size:.88rem;transition:.25s}.pill:hover,.primary:hover{transform:translateY(-2px);box-shadow:0 10px 25px #d99ab544}
+    main{width:min(1100px,calc(100% - 36px));margin:auto}.hero{min-height:100svh;display:grid;place-items:center;text-align:center;padding:110px 0 70px;position:relative}.hero-inner{max-width:780px;animation:rise 1s both}.eyebrow{display:inline-flex;align-items:center;gap:8px;border:1px solid #f0c8d9;background:#ffffff9c;border-radius:999px;padding:9px 15px;color:#a46c8b;font-size:.78rem;letter-spacing:.13em;text-transform:uppercase}.hero h1{font:600 clamp(3.6rem,10vw,7.6rem)/.98 'Playfair Display',serif;letter-spacing:-.055em;margin:28px 0 20px}.hero h1 span{display:block;color:#d879a2;font-style:italic}.hero p{max-width:540px;margin:0 auto;color:var(--muted);font-size:clamp(1rem,2vw,1.16rem);line-height:1.8}.hero-buttons{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:30px}.primary{border:0;border-radius:999px;padding:15px 23px;background:linear-gradient(120deg,#e98db0,#c79ce9);color:white;font-weight:700;box-shadow:0 12px 30px #d88db344;transition:.25s}.secondary{border:1px solid #e8c6d8;background:#ffffffa8;border-radius:999px;padding:14px 22px;color:#93617f}.hero-doodle{position:absolute;font-size:clamp(1.5rem,4vw,3rem);animation:float 4s ease-in-out infinite;opacity:.75}.d1{left:10%;top:28%}.d2{right:11%;top:30%;animation-delay:-1.5s}.d3{left:17%;bottom:18%;animation-delay:-2.5s}.d4{right:17%;bottom:17%;animation-delay:-.7s}
+    .section{padding:90px 0}.section-head{text-align:center;margin-bottom:35px}.kicker{font-size:.75rem;letter-spacing:.18em;text-transform:uppercase;color:#bd7d9d;font-weight:700}.section h2{font:600 clamp(2.3rem,5vw,4rem)/1.1 'Playfair Display',serif;margin:12px 0;color:#64465f}.section-head p{color:var(--muted);line-height:1.7;max-width:560px;margin:0 auto}.moments{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.moment{min-height:220px;padding:26px;border:1px solid #fff;background:linear-gradient(145deg,#ffffffbd,#fff5faad);border-radius:25px;box-shadow:var(--shadow);position:relative;overflow:hidden;transition:.3s}.moment:hover{transform:translateY(-6px) rotate(-.5deg)}.moment .emoji{font-size:2rem;display:block;margin-bottom:18px}.moment h3{font:600 1.35rem 'Playfair Display',serif;margin:0 0 9px}.moment p{color:var(--muted);line-height:1.7;margin:0;font-size:.94rem}.moment:after{content:'✦';position:absolute;right:20px;bottom:12px;color:#e8b3ca;font-size:2.4rem;opacity:.5}
+    .letter-wrap{max-width:760px;margin:auto;padding:clamp(25px,6vw,55px);background:linear-gradient(145deg,#fffdfc,#fff4f8);border:1px solid white;border-radius:30px;box-shadow:var(--shadow);position:relative}.letter-wrap:before{content:'♡';position:absolute;right:28px;top:18px;font-size:2rem;color:#e8a5bf}.letter{font:500 clamp(1.1rem,2vw,1.28rem)/1.95 'Playfair Display',serif;color:#74566d}.letter p{margin:0 0 18px}.signature{color:#cf7d9f;font-style:italic;font-size:1.4rem;margin-top:22px}
+    .reveal-area{text-align:center}.gift{width:150px;height:140px;margin:30px auto 20px;position:relative;display:block;border:0;background:none;animation:float 3.2s ease-in-out infinite}.gift-box{position:absolute;bottom:0;left:15px;width:120px;height:90px;border-radius:12px;background:linear-gradient(135deg,#f5a8c5,#df80a8);box-shadow:0 15px 25px #d78ba944}.gift-box:before{content:'';position:absolute;left:50px;top:0;width:20px;height:100%;background:#fff0f6aa}.gift-lid{position:absolute;left:8px;top:28px;width:134px;height:24px;border-radius:8px;background:#e78fb3;transition:.55s;z-index:2}.bow{position:absolute;top:2px;left:60px;width:32px;height:30px;border:8px solid #d7b8f0;border-radius:50% 50% 5px 50%;transform:rotate(25deg);z-index:3}.gift.open .gift-lid{transform:translate(-10px,-35px) rotate(-18deg)}.surprise{max-width:620px;margin:25px auto 0;padding:25px;border-radius:22px;background:#ffffffa8;border:1px solid white;box-shadow:var(--shadow);display:none;animation:rise .7s both}.surprise.show{display:block}.surprise h3{font:600 2rem 'Playfair Display',serif;margin:0 0 10px}.surprise p{color:var(--muted);line-height:1.8;margin:0}
+    .finale{text-align:center;padding:80px 20px 110px}.finale .big-heart{font-size:3.3rem;display:inline-block;animation:pulse 1.8s infinite}.finale h2{font:600 clamp(2.6rem,6vw,4.8rem) 'Playfair Display',serif;margin:15px 0}.finale p{color:var(--muted);line-height:1.8;max-width:570px;margin:auto}.footer{text-align:center;padding:20px;color:#a98a9e;font-size:.8rem}
+    .sparkle{position:fixed;pointer-events:none;z-index:20;animation:fall 2.7s linear forwards;font-size:18px}@keyframes fall{to{transform:translateY(100vh) rotate(500deg);opacity:0}}.fade{opacity:0;transform:translateY(22px);transition:opacity .8s,transform .8s}.fade.visible{opacity:1;transform:none}
+    @media(max-width:700px){.moments{grid-template-columns:1fr}.moment{min-height:unset}.section{padding:65px 0}.d1{left:3%;top:20%}.d2{right:4%;top:22%}.d3{left:5%;bottom:13%}.d4{right:5%;bottom:12%}.topbar{padding:13px 16px}.pill{padding:9px 12px}.brand{font-size:.95rem}}
+    @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
+  </style>
+</head>
+<body>
+  <div class="ambient"><div class="orb one"></div><div class="orb two"></div><div class="orb three"></div></div>
+  <header class="topbar">
+    <div class="brand">a little something ♡</div>
+    <div class="top-actions">
+      <button class="pill" id="musicBtn" aria-pressed="false">♫ Play music</button>
+      <button class="pill" id="sparkleBtn">✧ Sprinkle magic</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <span class="hero-doodle d1">✿</span><span class="hero-doodle d2">♡</span><span class="hero-doodle d3">✧</span><span class="hero-doodle d4">🌷</span>
+      <div class="hero-inner">
+        <div class="eyebrow">✦ a day made for someone lovely ✦</div>
+        <h1>Happy Birthday,<span>Sugar Ball!</span></h1>
+        <p>Today deserves a little extra sparkle, a whole lot of happiness, and a reminder of just how wonderful you are. This tiny corner of the internet is all yours. 💗</p>
+        <div class="hero-buttons">
+          <button class="primary" onclick="document.querySelector('#moments').scrollIntoView({behavior:'smooth'})">Your birthday surprise ↓</button>
+          <button class="secondary" onclick="document.querySelector('#letter').scrollIntoView({behavior:'smooth'})">A little note for you ♡</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="section fade" id="moments">
+      <div class="section-head"><div class="kicker">the little things</div><h2>Some moments are just magic</h2><p>We don't need a perfect scrapbook to know that the moments we share mean something. Here's to every laugh, every random conversation, and every memory still waiting to happen.</p></div>
+      <div class="moments">
+        <article class="moment"><span class="emoji">☁️</span><h3>The random talks</h3><p>From silly topics to the conversations that somehow go on forever — I wouldn't trade them.</p></article>
+        <article class="moment"><span class="emoji">😂</span><h3>The uncontrollable laughs</h3><p>The kind where even the smallest thing becomes the funniest thing in the world.</p></article>
+        <article class="moment"><span class="emoji">🌷</span><h3>The little adventures</h3><p>Ordinary days become special when there's a good friend beside you. More memories, please!</p></article>
+      </div>
+    </section>
+
+    <section class="section fade" id="letter">
+      <div class="section-head"><div class="kicker">sealed with affection</div><h2>A note from me to you</h2><p>A few words for one very special human.</p></div>
+      <div class="letter-wrap">
+        <div class="letter">
+          <p>Dear Sugar Ball,</p>
+          <p>Happy birthday to one of the sweetest people in my life! 💕</p>
+          <p>I'm genuinely grateful for all the moments we've shared — the laughs, the little conversations, the random memories, and all the times that made an ordinary day feel a little brighter.</p>
+          <p>I hope this new year of your life brings you the kind of happiness that stays, the courage to chase everything you dream of, people who appreciate you, and countless reasons to smile.</p>
+          <p>Never stop being your wonderfully unique self. Keep shining, keep laughing, and keep collecting beautiful moments. And here's to making many more memories together!</p>
+          <p>Today, tomorrow, and always — you deserve all the good things. 🌸</p>
+          <div class="signature">With lots of love & good wishes ♡</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section reveal-area fade" id="surprise">
+      <div class="section-head"><div class="kicker">one last thing...</div><h2>There's a little gift for you</h2><p>Go on. Tap the present. I promise it's full of good vibes.</p></div>
+      <button class="gift" id="giftBtn" aria-label="Open your birthday gift"><span class="bow"></span><span class="gift-lid"></span><span class="gift-box"></span></button>
+      <div class="surprise" id="surpriseCard">
+        <h3>Here's your birthday wish ✨</h3>
+        <p>May your days be soft, your dreams be big, your heart be light, and your camera roll be full of happy memories. May life surprise you in the loveliest ways. You deserve the whole universe and a little extra sparkle! 💗</p>
+      </div>
+    </section>
+
+    <section class="finale fade">
+      <div class="big-heart">💗</div>
+      <h2>Keep being you, Sugar Ball.</h2>
+      <p>Thank you for being part of so many lovely moments. Here's to another chapter filled with laughter, adventures, and memories we'll talk about for years.</p>
+      <p style="margin-top:22px;color:#c27d9e;font-weight:700">Happy Birthday once again! 🎂</p>
+    </section>
+  </main>
+  <footer class="footer">made with ♡, just for Sugar Ball</footer>
+
+  <script>
+    // Gentle original chime melody made with the browser's Web Audio API.
+    // Audio starts only after the visitor presses the music button.
+    let audioCtx = null, musicTimer = null, musicOn = false, noteIndex = 0;
+    const melody = [523.25,659.25,783.99,659.25,587.33,698.46,783.99,698.46,523.25,587.33,659.25,523.25];
+    function playNote(freq, start) {
+      const osc = audioCtx.createOscillator(), gain = audioCtx.createGain();
+      osc.type = 'sine'; osc.frequency.value = freq;
+      gain.gain.setValueAtTime(0, start);
+      gain.gain.linearRampToValueAtTime(.055, start + .04);
+      gain.gain.exponentialRampToValueAtTime(.001, start + .7);
+      osc.connect(gain); gain.connect(audioCtx.destination);
+      osc.start(start); osc.stop(start + .72);
+    }
+    function startMusic(){
+      const AudioContext = window.AudioContext || window.webkitAudioContext;
+      if(!AudioContext){alert('This browser does not support background audio.');return;}
+      audioCtx = audioCtx || new AudioContext(); audioCtx.resume();
+      musicOn = true; document.getElementById('musicBtn').textContent = '♫ Pause music';
+      document.getElementById('musicBtn').setAttribute('aria-pressed','true');
+      musicTimer = setInterval(()=>{playNote(melody[noteIndex % melody.length],audioCtx.currentTime);noteIndex++;},520);
+      playNote(melody[noteIndex++ % melody.length],audioCtx.currentTime);
+    }
+    function stopMusic(){clearInterval(musicTimer);musicOn=false;document.getElementById('musicBtn').textContent='♫ Play music';document.getElementById('musicBtn').setAttribute('aria-pressed','false');}
+    document.getElementById('musicBtn').addEventListener('click',()=>musicOn?stopMusic():startMusic());
+
+    function sprinkle(count=34){
+      const symbols=['✦','♡','✿','✨','🌸'];
+      for(let i=0;i<count;i++){
+        const el=document.createElement('span');el.className='sparkle';el.textContent=symbols[Math.floor(Math.random()*symbols.length)];
+        el.style.left=Math.random()*100+'vw';el.style.top=(-10-Math.random()*30)+'px';
+        el.style.animationDelay=Math.random()*.9+'s';el.style.fontSize=(13+Math.random()*18)+'px';
+        document.body.appendChild(el);setTimeout(()=>el.remove(),3700);
+      }
+    }
+    document.getElementById('sparkleBtn').addEventListener('click',()=>sprinkle(55));
+    document.getElementById('giftBtn').addEventListener('click',function(){
+      this.classList.add('open');document.getElementById('surpriseCard').classList.add('show');
+      this.setAttribute('aria-label','Birthday gift opened');sprinkle(70);
+    });
+    const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('visible');observer.unobserve(entry.target)}}),{threshold:.12});
+    document.querySelectorAll('.fade').forEach(el=>observer.observe(el));
+    window.addEventListener('load',()=>setTimeout(()=>sprinkle(22),500));
+  </script>
+</body>
+</html>
