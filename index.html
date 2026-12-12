@@ -51,12 +51,13 @@
       <span id="brandText">for sugar ball</span>
     </a>
 
-    <nav class="nav-links" aria-label="Primary sections">
-      <a href="#cake">Cake</a>
-      <a href="#memories">Memories</a>
-      <a href="#letter">Letter</a>
-      <a href="#wishes">Wish Jar</a>
-      <a href="#surprise">Gift</a>
+    <nav class="nav-links" aria-label="Guided birthday chapters">
+      <a href="#home" data-section="home">Welcome</a>
+      <a href="#cake" data-section="cake">Cake</a>
+      <a href="#memories" data-section="memories">Memories</a>
+      <a href="#letter" data-section="letter">Letter</a>
+      <a href="#wishes" data-section="wishes">Wish Jar</a>
+      <a href="#surprise" data-section="surprise">Surprise</a>
     </nav>
 
     <div class="top-actions">
@@ -65,12 +66,24 @@
         class="pill icon-pill"
         id="musicBtn"
         aria-pressed="false"
-        aria-label="Toggle birthday music box"
+        aria-label="Play or pause birthday music"
       >
         <span class="eq-bars" aria-hidden="true">
           <span></span><span></span><span></span>
         </span>
-        <span class="pill-label" id="musicLabel">Music</span>
+        <span class="pill-label" id="musicLabel">Play Music</span>
+      </button>
+
+      <button
+        type="button"
+        class="pill icon-pill"
+        id="muteBtn"
+        aria-pressed="false"
+        aria-label="Mute or unmute sound"
+        title="Mute / Unmute audio"
+      >
+        <span id="muteIcon" aria-hidden="true">🔊</span>
+        <span class="pill-label" id="muteLabel">Sound</span>
       </button>
 
       <button
@@ -96,6 +109,16 @@
       </button>
     </div>
   </header>
+
+  <!-- Guided Chapter Progress Rail (Desktop) -->
+  <aside class="chapter-rail" aria-label="Birthday journey progress">
+    <a href="#home" class="chapter-dot is-active" data-section="home" aria-label="Chapter 1: Welcome" title="1. Welcome"></a>
+    <a href="#cake" class="chapter-dot" data-section="cake" aria-label="Chapter 2: Make a Wish" title="2. Make a Wish"></a>
+    <a href="#memories" class="chapter-dot" data-section="memories" aria-label="Chapter 3: Our Memories" title="3. Our Memories"></a>
+    <a href="#letter" class="chapter-dot" data-section="letter" aria-label="Chapter 4: A Letter for You" title="4. A Letter for You"></a>
+    <a href="#wishes" class="chapter-dot" data-section="wishes" aria-label="Chapter 5: Little Reminders" title="5. Little Reminders"></a>
+    <a href="#surprise" class="chapter-dot" data-section="surprise" aria-label="Chapter 6: The Final Surprise" title="6. The Final Surprise"></a>
+  </aside>
 
   <main id="main-content">
     <!-- ==================== HERO ==================== -->
@@ -127,6 +150,11 @@
         </div>
 
         <div class="hero-meta" id="heroBadge">Celebrating You Today</div>
+
+        <a href="#cake" class="scroll-cue" aria-label="Scroll down to your birthday cake">
+          <span class="scroll-cue-text">Scroll down to start</span>
+          <span class="scroll-cue-arrow" aria-hidden="true">↓</span>
+        </a>
       </div>
     </section>
 
@@ -163,6 +191,9 @@
           </div>
         </div>
 
+        <!-- Inline Microphone Status / Fallback Notice -->
+        <div class="mic-notice" id="micNotice" role="status" aria-live="polite" hidden></div>
+
         <!-- Live Breath Meter (shown when microphone is active) -->
         <div class="mic-meter-wrap" id="micMeterWrap" hidden>
           <div class="mic-meter-label">
@@ -174,9 +205,26 @@
           </div>
         </div>
 
+        <!-- Visual How-To Instruction Strip -->
+        <div class="guide-banner" id="cakeGuideBanner">
+          <div class="guide-chip">
+            <span class="guide-icon" aria-hidden="true">👆</span>
+            <span><strong>Tap</strong> any glowing flame to blow it out</span>
+          </div>
+          <span class="guide-divider" aria-hidden="true">or</span>
+          <div class="guide-chip">
+            <span class="guide-icon" aria-hidden="true">🎤</span>
+            <span>Tap <strong>Use Mic</strong> &amp; blow toward your phone</span>
+          </div>
+        </div>
+
         <!-- 3D Styled Birthday Cake -->
         <div class="cake-scene" role="group" aria-label="Interactive birthday cake with candles">
           <div class="cake-glow" id="cakeGlow" aria-hidden="true"></div>
+
+          <div class="floating-hint" id="cakeTapHint" aria-hidden="true">
+            <span class="hint-hand">👆</span> Tap a flame!
+          </div>
 
           <div class="cake-wrapper">
             <div class="candles-row" id="candlesRow">
@@ -262,9 +310,13 @@
               aria-controls="letterPaper"
               aria-label="Break wax seal and open birthday letter"
             >
+              <span class="wax-seal-pulse" aria-hidden="true"></span>
               <span class="wax-seal-icon" aria-hidden="true">♡</span>
-              <span class="wax-seal-hint">Tap to open</span>
+              <span class="wax-seal-hint">Tap seal</span>
             </button>
+          </div>
+          <div class="action-hint" id="envelopeHint" aria-hidden="true">
+            <span class="hint-hand">👆</span> Tap the rose wax seal to break it open
           </div>
 
           <article class="letter-paper" id="letterPaper" hidden>
@@ -297,14 +349,15 @@
             <span class="jar-note n3">✨</span>
             <span class="jar-note n4">🌸</span>
           </span>
-          <span class="jar-cta">Pull a note</span>
+          <span class="jar-cta">👆 Pull a note</span>
         </button>
 
         <div class="wish-card-display" aria-live="polite">
           <div class="wish-card-eyebrow" id="wishCounter">Note 1 of 8</div>
           <blockquote class="wish-quote" id="wishQuote">
-            Tap the jar to pull your first birthday reminder ✨
+            Tap the glowing jar to pull your first birthday reminder ✨
           </blockquote>
+          <div class="jar-subhint" aria-hidden="true">Keep tapping for a new note each time!</div>
         </div>
       </div>
     </section>
@@ -330,6 +383,10 @@
         <span class="gift-box" aria-hidden="true"></span>
       </button>
 
+      <div class="action-hint" id="giftHint" aria-hidden="true">
+        <span class="hint-hand">👆</span> Tap the gift box to unwrap your surprise
+      </div>
+
       <div class="surprise" id="surpriseCard" hidden>
         <h3 id="surpriseTitle">Your Birthday Wish &amp; Bestie Voucher ✨</h3>
         <p id="surpriseMessage"></p>
@@ -343,10 +400,37 @@
       <h2 id="finaleHeading">Keep being you, Sugar Ball.</h2>
       <p id="finaleBody"></p>
       <p class="finale-closing" id="finaleClosing"></p>
-      <button type="button" class="btn primary" id="finaleCelebrateBtn">
-        <span>Replay Birthday Confetti</span>
-        <span aria-hidden="true">🎉</span>
-      </button>
+
+      <!-- Secret Birthday Message (Hidden Easter Egg) -->
+      <div class="secret-wrap">
+        <button
+          type="button"
+          class="secret-trigger"
+          id="secretTriggerBtn"
+          aria-expanded="false"
+          aria-controls="secretMessageCard"
+        >
+          <span class="secret-star" aria-hidden="true">✦</span>
+          <span id="secretTriggerLabel">A tiny secret waiting for you…</span>
+        </button>
+        <div class="secret-card" id="secretMessageCard" hidden>
+          <p class="secret-kicker">psst… just between us ♡</p>
+          <p class="secret-text">
+            No matter how busy life gets or how many birthdays pass, you will always be one of my favorite people on this planet. Thank you for being you, Sugar Ball.
+          </p>
+        </div>
+      </div>
+
+      <div class="finale-actions">
+        <button type="button" class="btn primary" id="finaleCelebrateBtn">
+          <span>Replay Birthday Confetti</span>
+          <span aria-hidden="true">🎉</span>
+        </button>
+        <button type="button" class="btn secondary" id="replayJourneyBtn">
+          <span>Replay Journey from Start</span>
+          <span aria-hidden="true">↺</span>
+        </button>
+      </div>
     </section>
   </main>
 
@@ -354,16 +438,52 @@
     <p id="footerText">made with ♡, just for Sugar Ball</p>
   </footer>
 
-  <!-- Accessible Polaroid Lightbox Modal -->
+  <!-- Mobile Bottom Navigation Dock (visible on screens <= 860px) -->
+  <nav class="mobile-dock" aria-label="Mobile chapter navigation">
+    <a href="#home" class="dock-item is-active" data-section="home">
+      <span class="dock-icon" aria-hidden="true">✨</span>
+      <span class="dock-label">Welcome</span>
+    </a>
+    <a href="#cake" class="dock-item" data-section="cake">
+      <span class="dock-icon" aria-hidden="true">🎂</span>
+      <span class="dock-label">Cake</span>
+    </a>
+    <a href="#memories" class="dock-item" data-section="memories">
+      <span class="dock-icon" aria-hidden="true">📸</span>
+      <span class="dock-label">Memories</span>
+    </a>
+    <a href="#letter" class="dock-item" data-section="letter">
+      <span class="dock-icon" aria-hidden="true">💌</span>
+      <span class="dock-label">Letter</span>
+    </a>
+    <a href="#wishes" class="dock-item" data-section="wishes">
+      <span class="dock-icon" aria-hidden="true">🫙</span>
+      <span class="dock-label">Wishes</span>
+    </a>
+    <a href="#surprise" class="dock-item" data-section="surprise">
+      <span class="dock-icon" aria-hidden="true">🎁</span>
+      <span class="dock-label">Gift</span>
+    </a>
+  </nav>
+
+  <!-- Accessible Polaroid Lightbox Modal with Swipe & Prev/Next -->
   <div class="modal-backdrop" id="memoryModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" hidden>
-    <div class="modal-card">
+    <div class="modal-card" id="modalCard">
       <button type="button" class="modal-close" id="modalCloseBtn" aria-label="Close memory dialog">✕</button>
       <div class="modal-visual" id="modalVisual"></div>
       <div class="modal-content">
-        <span class="modal-tag" id="modalTag"></span>
+        <div class="modal-meta-row">
+          <span class="modal-tag" id="modalTag"></span>
+          <span class="modal-counter" id="modalCounter">1 of 4</span>
+        </div>
         <h3 id="modalTitle"></h3>
         <p class="modal-caption" id="modalCaption"></p>
         <p class="modal-desc" id="modalDesc"></p>
+        <div class="modal-nav-row">
+          <button type="button" class="pill small-pill" id="modalPrevBtn" aria-label="Previous memory">← Prev</button>
+          <span class="modal-swipe-hint" aria-hidden="true">Swipe or use arrows</span>
+          <button type="button" class="pill small-pill" id="modalNextBtn" aria-label="Next memory">Next →</button>
+        </div>
       </div>
     </div>
   </div>

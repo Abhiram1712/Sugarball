@@ -33,6 +33,7 @@
       this.masterGain = null;
       this.analyser = null;
       this.isPlaying = false;
+      this.isMuted = false;
       this.trackIndex = 0;
       this.noteIndex = 0;
       this.timerId = null;
@@ -49,7 +50,7 @@
       if (!this.ctx) {
         this.ctx = new AudioContextCtor();
         this.masterGain = this.ctx.createGain();
-        this.masterGain.gain.value = 0.26;
+        this.masterGain.gain.value = this.isMuted ? 0 : 0.26;
 
         this.analyser = this.ctx.createAnalyser();
         this.analyser.fftSize = 64;
@@ -117,6 +118,21 @@
       return true;
     }
 
+    async tryAutoStart() {
+      if (!this.ensureContext()) return false;
+      try {
+        if (this.ctx.state === "suspended") {
+          await this.ctx.resume();
+        }
+      } catch (_) {
+        return false;
+      }
+      if (this.ctx.state === "running") {
+        return this.start();
+      }
+      return false;
+    }
+
     stop() {
       this.isPlaying = false;
       if (this.timerId) {
@@ -136,6 +152,18 @@
         return false;
       }
       return this.start();
+    }
+
+    setMuted(muted) {
+      this.isMuted = Boolean(muted);
+      if (this.masterGain && this.ctx) {
+        this.masterGain.gain.setTargetAtTime(this.isMuted ? 0 : 0.26, this.ctx.currentTime, 0.03);
+      }
+      return this.isMuted;
+    }
+
+    toggleMute() {
+      return this.setMuted(!this.isMuted);
     }
 
     switchTrack() {

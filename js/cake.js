@@ -28,9 +28,12 @@
 
       this.blowAllBtn = document.getElementById("blowAllBtn");
       this.relightBtn = document.getElementById("relightBtn");
+      this.cakeTapHint = document.getElementById("cakeTapHint");
+      this.micNotice = document.getElementById("micNotice");
 
       this.candleCount = Math.max(1, Math.min(9, config.cake.candleCount || 5));
       this.candles = [];
+      this.blowAllTimers = [];
 
       // Microphone state
       this.micActive = false;
@@ -92,6 +95,23 @@
           }
         });
       }
+      window.addEventListener("pagehide", () => this.stopMicrophone());
+    }
+
+    showMicNotice(message) {
+      if (!this.micNotice) return;
+      if (!message) {
+        this.micNotice.hidden = true;
+        this.micNotice.textContent = "";
+        return;
+      }
+      this.micNotice.textContent = message;
+      this.micNotice.hidden = false;
+    }
+
+    clearBlowAllTimers() {
+      this.blowAllTimers.forEach((id) => clearTimeout(id));
+      this.blowAllTimers = [];
     }
 
     getLitCount() {
@@ -106,6 +126,10 @@
       candle.el.classList.add("is-blown");
       candle.el.setAttribute("aria-label", `Candle ${index + 1} blown out`);
       candle.el.disabled = true;
+
+      if (this.cakeTapHint) {
+        this.cakeTapHint.classList.add("is-done");
+      }
 
       if (!silent) {
         this.audio.playCandleBlowSound();
@@ -126,6 +150,7 @@
     }
 
     blowAll() {
+      this.clearBlowAllTimers();
       const litIndices = this.candles
         .map((c, i) => (c.lit ? i : -1))
         .filter((i) => i !== -1);
@@ -134,11 +159,14 @@
 
       this.audio.playCandleBlowSound();
       litIndices.forEach((idx, step) => {
-        setTimeout(() => this.blowCandle(idx, true), step * 95);
+        const timerId = setTimeout(() => this.blowCandle(idx, true), step * 95);
+        this.blowAllTimers.push(timerId);
       });
     }
 
     relightAll() {
+      this.clearBlowAllTimers();
+      this.showMicNotice("");
       this.candles.forEach((candle, i) => {
         candle.lit = true;
         candle.el.classList.remove("is-blown");
@@ -149,6 +177,7 @@
       if (this.celebrationEl) this.celebrationEl.hidden = true;
       if (this.relightBtn) this.relightBtn.hidden = true;
       if (this.blowAllBtn) this.blowAllBtn.hidden = false;
+      if (this.cakeTapHint) this.cakeTapHint.classList.remove("is-done");
 
       this.audio.playSparkleChime();
       this.updateStatus();
@@ -183,20 +212,25 @@
       if (this.blowAllBtn) this.blowAllBtn.hidden = true;
 
       this.audio.playCelebrationArpeggio();
-      this.confetti.burst({
-        x: window.innerWidth * 0.5,
-        y: window.innerHeight * 0.45,
-        count: 110,
-        spread: 1.2,
-      });
+      this.confetti.fireworks();
       this.confetti.rain(75);
       this.announce("All birthday candles blown out! Make a wish!");
     }
 
     async startMicrophone() {
+      this.showMicNotice("");
+
+      if (!window.isSecureContext) {
+        const msg = "Microphone blow-out requires HTTPS (like your live Vercel site). No worries — tap any candle flame or press 'Blow All'!";
+        this.showMicNotice(msg);
+        this.announce(msg);
+        return;
+      }
+
       if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
-        this.announce("Microphone blow-out is not supported in this browser. Tap any candle to blow it out!");
-        alert("Microphone access isn't supported in this browser — you can tap the candles or press Blow All!");
+        const msg = "Microphone blow-out isn't supported in this browser. Tap any candle flame or press 'Blow All'!";
+        this.showMicNotice(msg);
+        this.announce(msg);
         return;
       }
 
@@ -217,8 +251,9 @@
         this.announce("Microphone active. Blow gently toward your microphone to blow out the candles.");
         this.monitorBreath();
       } catch (err) {
-        this.announce("Microphone permission denied. You can tap the candles instead.");
-        alert("No worries! Without microphone access, you can tap each candle flame or click 'Blow All'.");
+        const msg = "Microphone permission was declined — no worries! Tap each candle flame or press 'Blow All'.";
+        this.showMicNotice(msg);
+        this.announce(msg);
       }
     }
 

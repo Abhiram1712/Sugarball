@@ -46,8 +46,10 @@
       } = options;
 
       const finalCount = this.reducedMotion ? Math.min(count, 16) : count;
+      const room = Math.max(0, 240 - this.particles.length);
+      const spawnCount = Math.min(finalCount, room);
 
-      for (let i = 0; i < finalCount; i++) {
+      for (let i = 0; i < spawnCount; i++) {
         const angle = Math.random() * Math.PI * 2;
         const speed = (3 + Math.random() * 9.5) * spread;
         this.particles.push({
@@ -76,8 +78,10 @@
     rain(count = 65) {
       if (!this.ctx) return;
       const finalCount = this.reducedMotion ? Math.min(count, 18) : count;
+      const room = Math.max(0, 240 - this.particles.length);
+      const spawnCount = Math.min(finalCount, room);
 
-      for (let i = 0; i < finalCount; i++) {
+      for (let i = 0; i < spawnCount; i++) {
         this.particles.push({
           x: Math.random() * this.width,
           y: -15 - Math.random() * 140,
@@ -99,6 +103,20 @@
       }
 
       this.startLoop();
+    }
+
+    fireworks() {
+      if (!this.ctx) return;
+      const points = [
+        { x: this.width * 0.28, y: this.height * 0.34, delay: 0 },
+        { x: this.width * 0.72, y: this.height * 0.3, delay: 220 },
+        { x: this.width * 0.5, y: this.height * 0.24, delay: 440 },
+      ];
+      points.forEach((pt) => {
+        setTimeout(() => {
+          this.burst({ x: pt.x, y: pt.y, count: 55, spread: 1.05 });
+        }, pt.delay);
+      });
     }
 
     startLoop() {
