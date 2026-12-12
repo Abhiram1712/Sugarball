@@ -111,6 +111,7 @@
 
     start() {
       if (!this.ensureContext()) return false;
+      if (this.ctx.state !== "running") return false;
       if (this.isPlaying) return true;
       this.isPlaying = true;
       this.scheduleNextNote();
@@ -118,7 +119,7 @@
       return true;
     }
 
-    async tryAutoStart() {
+    async startWithVerification() {
       if (!this.ensureContext()) return false;
       try {
         if (this.ctx.state === "suspended") {
@@ -127,10 +128,10 @@
       } catch (_) {
         return false;
       }
-      if (this.ctx.state === "running") {
-        return this.start();
+      if (this.ctx.state !== "running") {
+        return false;
       }
-      return false;
+      return this.start();
     }
 
     stop() {

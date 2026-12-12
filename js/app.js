@@ -20,6 +20,48 @@
     const confetti = new window.ConfettiEngine("confettiCanvas");
     const audio = new window.BirthdayAudio("audioVizCanvas");
 
+    const musicBtn = document.getElementById("musicBtn");
+    const musicLabel = document.getElementById("musicLabel");
+    const muteBtn = document.getElementById("muteBtn");
+    const muteIcon = document.getElementById("muteIcon");
+    const muteLabel = document.getElementById("muteLabel");
+    const trackTitle = document.getElementById("trackTitle");
+    const trackSwitchBtn = document.getElementById("trackSwitchBtn");
+    const audioFallbackBar = document.getElementById("audioFallbackBar");
+    const audioFallbackBtn = document.getElementById("audioFallbackBtn");
+    const audioFallbackClose = document.getElementById("audioFallbackClose");
+
+    const syncMusicUI = (playing) => {
+      if (musicBtn) musicBtn.setAttribute("aria-pressed", String(playing));
+      if (musicLabel) musicLabel.textContent = playing ? "Pause" : "Play Music";
+    };
+
+    const syncMuteUI = (muted) => {
+      if (muteBtn) muteBtn.setAttribute("aria-pressed", String(muted));
+      if (muteIcon) muteIcon.textContent = muted ? "🔇" : "🔊";
+      if (muteLabel) muteLabel.textContent = muted ? "Muted" : "Sound";
+    };
+
+    const startMusicVerified = async () => {
+      const ok = await audio.startWithVerification();
+      syncMusicUI(ok);
+      if (ok) {
+        if (audioFallbackBar) audioFallbackBar.hidden = true;
+      } else if (audioFallbackBar) {
+        audioFallbackBar.hidden = false;
+      }
+      return ok;
+    };
+
+    const tutorial = new window.TutorialManager({
+      announce,
+      onWelcomeReady: async () => {
+        const started = await startMusicVerified();
+        confetti.rain(48);
+        return started;
+      },
+    });
+
     // ------------------------------------------------------------------------
     // 1. HYDRATE TEXT CONTENT FROM CONFIG
     // ------------------------------------------------------------------------
@@ -124,34 +166,33 @@
     }
 
     // ------------------------------------------------------------------------
-    // 3. MUSIC BOX CONTROLS (Play/Pause + Mute, No Forced Autoplay)
+    // 3. MUSIC BOX CONTROLS (Play/Pause + Mute + Blocked Fallback)
     // ------------------------------------------------------------------------
-    const musicBtn = document.getElementById("musicBtn");
-    const musicLabel = document.getElementById("musicLabel");
-    const muteBtn = document.getElementById("muteBtn");
-    const muteIcon = document.getElementById("muteIcon");
-    const muteLabel = document.getElementById("muteLabel");
-    const trackTitle = document.getElementById("trackTitle");
-    const trackSwitchBtn = document.getElementById("trackSwitchBtn");
-
     if (trackTitle) trackTitle.textContent = audio.getCurrentTrackName();
 
-    const syncMusicUI = (playing) => {
-      if (musicBtn) musicBtn.setAttribute("aria-pressed", String(playing));
-      if (musicLabel) musicLabel.textContent = playing ? "Pause" : "Play Music";
-    };
-
-    const syncMuteUI = (muted) => {
-      if (muteBtn) muteBtn.setAttribute("aria-pressed", String(muted));
-      if (muteIcon) muteIcon.textContent = muted ? "🔇" : "🔊";
-      if (muteLabel) muteLabel.textContent = muted ? "Muted" : "Sound";
-    };
-
     if (musicBtn) {
-      musicBtn.addEventListener("click", () => {
-        const playing = audio.toggle();
-        syncMusicUI(playing);
-        announce(playing ? `Playing ${audio.getCurrentTrackName()}` : "Music paused");
+      musicBtn.addEventListener("click", async () => {
+        if (audio.isPlaying) {
+          audio.stop();
+          syncMusicUI(false);
+          announce("Music paused");
+        } else {
+          const ok = await startMusicVerified();
+          announce(ok ? `Playing ${audio.getCurrentTrackName()}` : "Tap Play Music again to allow audio");
+        }
+      });
+    }
+
+    if (audioFallbackBtn) {
+      audioFallbackBtn.addEventListener("click", async () => {
+        const ok = await startMusicVerified();
+        if (ok) announce(`Playing ${audio.getCurrentTrackName()}`);
+      });
+    }
+
+    if (audioFallbackClose && audioFallbackBar) {
+      audioFallbackClose.addEventListener("click", () => {
+        audioFallbackBar.hidden = true;
       });
     }
 
@@ -174,7 +215,15 @@
     // ------------------------------------------------------------------------
     // 4. INTERACTIVE BIRTHDAY CAKE
     // ------------------------------------------------------------------------
-    const cakeInstance = new window.BirthdayCake({ config: cfg, confetti, audio, announce });
+    const cakeInstance = new window.BirthdayCake({
+      config: cfg,
+      confetti,
+      audio,
+      announce,
+      onFirstBlow: () => tutorial.dismissCakeCardOnInteraction(),
+      onAllBlown: () => tutorial.completeStep("cake", "✨ YOU DID IT! Scroll down to relive your memories!"),
+      onMicStateChange: (status) => tutorial.setMicStatus(status),
+    });
 
     // ------------------------------------------------------------------------
     // 5. POLAROID SCRAPBOOK & SWIPEABLE LIGHTBOX GALLERY
@@ -249,6 +298,7 @@
 
     function openMemoryAt(index) {
       if (!modal || !memories.length) return;
+      tutorial.completeStep("memories");
       renderModalContent(index);
       modal.hidden = false;
       document.body.style.overflow = "hidden";
@@ -306,7 +356,6 @@
     // ------------------------------------------------------------------------
     const envelopeContainer = document.getElementById("envelopeContainer");
     const envelopeClosed = document.getElementById("envelopeClosed");
-    const envelopeHint = document.getElementById("envelopeHint");
     const waxSealBtn = document.getElementById("waxSealBtn");
     const letterPaper = document.getElementById("letterPaper");
     const closeLetterBtn = document.getElementById("closeLetterBtn");
@@ -315,7 +364,7 @@
       waxSealBtn.addEventListener("click", () => {
         envelopeContainer.classList.add("is-opening");
         waxSealBtn.setAttribute("aria-expanded", "true");
-        if (envelopeHint) envelopeHint.hidden = true;
+        tutorial.completeStep("letter", "Letter opened! Scroll down for the Wish Jar ✨");
         audio.playSparkleChime();
 
         const rect = waxSealBtn.getBoundingClientRect();
@@ -338,7 +387,6 @@
       closeLetterBtn.addEventListener("click", () => {
         letterPaper.hidden = true;
         envelopeClosed.hidden = false;
-        if (envelopeHint) envelopeHint.hidden = false;
         envelopeContainer.classList.remove("is-opening");
         waxSealBtn.setAttribute("aria-expanded", "false");
         waxSealBtn.focus();
@@ -364,6 +412,7 @@
       wishJarBtn.addEventListener("click", () => {
         wishIndex = (wishIndex + 1) % compliments.length;
         wishQuote.classList.add("is-swapping");
+        tutorial.completeStep("wishes", "Scroll down for your final birthday gift 🎁");
         audio.playSparkleChime();
 
         const rect = wishJarBtn.getBoundingClientRect();
@@ -388,7 +437,6 @@
     // 8. 3D GIFT BOX SURPRISE
     // ------------------------------------------------------------------------
     const giftBtn = document.getElementById("giftBtn");
-    const giftHint = document.getElementById("giftHint");
     const surpriseCard = document.getElementById("surpriseCard");
 
     if (giftBtn && surpriseCard) {
@@ -396,10 +444,10 @@
         const isOpen = giftBtn.classList.toggle("open");
         giftBtn.setAttribute("aria-expanded", String(isOpen));
         surpriseCard.hidden = !isOpen;
-        if (giftHint) giftHint.hidden = isOpen;
 
         if (isOpen) {
           giftBtn.setAttribute("aria-label", "Birthday gift opened");
+          tutorial.completeStep("gift");
           audio.playCelebrationArpeggio();
           const rect = giftBtn.getBoundingClientRect();
           confetti.burst({
@@ -468,7 +516,6 @@
         if (letterPaper && envelopeClosed && envelopeContainer && waxSealBtn) {
           letterPaper.hidden = true;
           envelopeClosed.hidden = false;
-          if (envelopeHint) envelopeHint.hidden = false;
           envelopeContainer.classList.remove("is-opening");
           waxSealBtn.setAttribute("aria-expanded", "false");
         }
@@ -478,7 +525,6 @@
           giftBtn.setAttribute("aria-expanded", "false");
           giftBtn.setAttribute("aria-label", "Open your birthday gift");
           surpriseCard.hidden = true;
-          if (giftHint) giftHint.hidden = false;
         }
 
         wishIndex = -1;
@@ -491,10 +537,19 @@
           if (secretTriggerLabel) secretTriggerLabel.textContent = "A tiny secret waiting for you…";
         }
 
-        window.scrollTo({ top: 0, behavior: "smooth" });
+        tutorial.resetGuide();
         announce("Birthday journey reset! Starting from the beginning.");
       });
     }
+
+    // Replay Guide / How to Explore buttons
+    const guideReplayBtn = document.getElementById("guideReplayBtn");
+    const finaleGuideBtn = document.getElementById("finaleGuideBtn");
+    [guideReplayBtn, finaleGuideBtn].forEach((btn) => {
+      if (btn) {
+        btn.addEventListener("click", () => tutorial.resetGuide());
+      }
+    });
 
     // Scroll progress bar
     const scrollProgress = document.getElementById("scrollProgress");
@@ -544,8 +599,10 @@
       });
     }
 
-    // Gentle welcome confetti on load
-    setTimeout(() => confetti.rain(36), 550);
+    // Gentle welcome confetti on load (only for returning visitors; first-time visitors see it on Ready click)
+    if (!tutorial.isWelcomePending()) {
+      setTimeout(() => confetti.rain(36), 550);
+    }
 
     // Safe PWA Service Worker registration (HTTP/HTTPS only)
     if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {

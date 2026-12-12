@@ -34,7 +34,7 @@ window.BIRTHDAY_CONFIG = {
   memories: [
     {
       id: "random-talks",
-      title: "The 2 AM Random Talks",
+      title: "The Random Talks",
       caption: "Hours that felt like minutes",
       tag: "Core Memory",
       emoji: "☁️",
@@ -55,15 +55,37 @@ window.BIRTHDAY_CONFIG = {
         "The kind of laughter where even the smallest, most chaotic thing becomes the funniest moment in the entire universe.",
     },
     {
-      id: "little-adventures",
-      title: "The Little Adventures",
-      caption: "Main-character energy",
-      tag: "Bestie Era",
-      emoji: "🌷",
-      gradient: "linear-gradient(135deg, #d9f3eb 0%, #f5d8f0 100%)",
+      id: "career-motivation",
+      title: "Random Career Motivation Talks",
+      caption: "Dream big, work hard",
+      tag: "Future CEO Era 🚀",
+      emoji: "💼",
+      gradient: "linear-gradient(135deg, #d9eaff 0%, #e8dcff 100%)",
       image: "",
       description:
-        "Ordinary days magically turn into my favorite stories whenever you're beside me. Here's to a hundred more spontaneous detours!",
+        "Those random conversations about careers, dreams, ambitions, and the future. From motivating each other to chasing big goals, reminding each other that we're capable of achieving amazing things. Here's to becoming everything we've ever dreamed of!",
+    },
+    {
+      id: "random-flirting",
+      title: "Those Random Flirty Moments",
+      caption: "Flirting like it's our full-time job 😉",
+      tag: "Flirty Era 💗",
+      emoji: "😘",
+      gradient: "linear-gradient(135deg, #ffd6e7 0%, #f5d8f0 100%)",
+      image: "",
+      description:
+        "Those unexpected compliments, playful teasing, cheeky replies, and little moments when we pretend we're just joking. But honestly, some of those flirty conversations were a little too convincing! Here's to more butterflies, blushes, and endless teasing. 💕",
+    },
+    {
+      id: "butterfly-moments",
+      title: "The Blushy Conversations",
+      caption: "Making each other smile for no reason",
+      tag: "Butterfly Era 🦋",
+      emoji: "🦋",
+      gradient: "linear-gradient(135deg, #e0c3fc 0%, #f9d5e5 100%)",
+      image: "",
+      description:
+        "Those unexpectedly sweet messages, little compliments, and conversations that leave us smiling at our screens. Some moments are just too cute to forget! 💕",
     },
     {
       id: "safe-space",
@@ -91,7 +113,7 @@ window.BIRTHDAY_CONFIG = {
       "Never stop being your wonderfully unique, kind, and radiant self. Keep shining, keep laughing, and keep collecting beautiful memories. And here's to making many more unforgettable ones together!",
       "Today, tomorrow, and always — you deserve all the good things. 🌸",
     ],
-    signature: "With endless love & good wishes, Your Bestie ♡",
+    signature: "With endless love & good wishes, Your One and Only Friend ABHI ♡",
   },
 
   // Interactive Wish Jar / Compliment Generator
@@ -114,7 +136,7 @@ window.BIRTHDAY_CONFIG = {
     surpriseTitle: "Your Birthday Wish & Bestie Voucher ✨",
     surpriseMessage:
       "May your days be soft, your dreams be bold, your heart be light, and your camera roll be full of happy memories. You deserve the whole universe and a little extra sparkle!",
-    voucherText: "🎟️ Redeemable for: 1x Coffee/Dessert Date + Unlimited Hype-Up Sessions (No Expiration)",
+    voucherText: "🎟️ Redeemable for: A Lifetime Supply of Laughter, Support & Beautiful Memories (No Expiration)",
   },
 
   // Finale

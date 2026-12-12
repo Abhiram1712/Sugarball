@@ -7,11 +7,14 @@
   const CANDLE_COLORS = ["#f59ec0", "#c39ef0", "#f6be6d", "#84d9bc", "#f285a8", "#9ec5f8", "#f7a48a"];
 
   class BirthdayCake {
-    constructor({ config, confetti, audio, announce }) {
+    constructor({ config, confetti, audio, announce, onFirstBlow, onAllBlown, onMicStateChange }) {
       this.config = config;
       this.confetti = confetti;
       this.audio = audio;
       this.announce = announce;
+      this.onFirstBlow = onFirstBlow || (() => {});
+      this.onAllBlown = onAllBlown || (() => {});
+      this.onMicStateChange = onMicStateChange || (() => {});
 
       this.candlesRow = document.getElementById("candlesRow");
       this.statusText = document.getElementById("candleStatusText");
@@ -28,7 +31,6 @@
 
       this.blowAllBtn = document.getElementById("blowAllBtn");
       this.relightBtn = document.getElementById("relightBtn");
-      this.cakeTapHint = document.getElementById("cakeTapHint");
       this.micNotice = document.getElementById("micNotice");
 
       this.candleCount = Math.max(1, Math.min(9, config.cake.candleCount || 5));
@@ -127,9 +129,7 @@
       candle.el.setAttribute("aria-label", `Candle ${index + 1} blown out`);
       candle.el.disabled = true;
 
-      if (this.cakeTapHint) {
-        this.cakeTapHint.classList.add("is-done");
-      }
+      this.onFirstBlow();
 
       if (!silent) {
         this.audio.playCandleBlowSound();
@@ -177,7 +177,6 @@
       if (this.celebrationEl) this.celebrationEl.hidden = true;
       if (this.relightBtn) this.relightBtn.hidden = true;
       if (this.blowAllBtn) this.blowAllBtn.hidden = false;
-      if (this.cakeTapHint) this.cakeTapHint.classList.remove("is-done");
 
       this.audio.playSparkleChime();
       this.updateStatus();
@@ -214,6 +213,7 @@
       this.audio.playCelebrationArpeggio();
       this.confetti.fireworks();
       this.confetti.rain(75);
+      this.onAllBlown();
       this.announce("All birthday candles blown out! Make a wish!");
     }
 
@@ -223,6 +223,7 @@
       if (!window.isSecureContext) {
         const msg = "Microphone blow-out requires HTTPS (like your live Vercel site). No worries — tap any candle flame or press 'Blow All'!";
         this.showMicNotice(msg);
+        this.onMicStateChange("unsupported");
         this.announce(msg);
         return;
       }
@@ -230,6 +231,7 @@
       if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
         const msg = "Microphone blow-out isn't supported in this browser. Tap any candle flame or press 'Blow All'!";
         this.showMicNotice(msg);
+        this.onMicStateChange("unsupported");
         this.announce(msg);
         return;
       }
@@ -248,11 +250,13 @@
         if (this.micBtnLabel) this.micBtnLabel.textContent = "Stop Mic";
         if (this.micMeterWrap) this.micMeterWrap.hidden = false;
 
+        this.onMicStateChange("active");
         this.announce("Microphone active. Blow gently toward your microphone to blow out the candles.");
         this.monitorBreath();
       } catch (err) {
         const msg = "Microphone permission was declined — no worries! Tap each candle flame or press 'Blow All'.";
         this.showMicNotice(msg);
+        this.onMicStateChange("denied");
         this.announce(msg);
       }
     }

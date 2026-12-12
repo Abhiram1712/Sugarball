@@ -13,6 +13,20 @@
   <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg" />
   <link rel="manifest" href="./manifest.json" />
 
+  <script>
+    (function () {
+      try {
+        var raw = localStorage.getItem("sugarball_tutorial_v2");
+        var parsed = raw ? JSON.parse(raw) : null;
+        if (!parsed || !parsed.welcomeCompleted) {
+          document.documentElement.classList.add("is-awaiting-welcome");
+        }
+      } catch (e) {
+        document.documentElement.classList.add("is-awaiting-welcome");
+      }
+    })();
+  </script>
+
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
@@ -32,6 +46,53 @@
 
   <!-- Screen Reader Live Announcements -->
   <div id="liveAnnouncer" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+
+  <!-- Full-Screen Welcome Dialog (conceals website until visitor clicks Ready) -->
+  <div
+    class="welcome-dialog"
+    id="welcomeDialog"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="welcomeDialogTitle"
+    hidden
+  >
+    <div class="welcome-bg-decor" aria-hidden="true">
+      <span class="w-float wf1">💗</span>
+      <span class="w-float wf2">✨</span>
+      <span class="w-float wf3">🌸</span>
+      <span class="w-float wf4">♡</span>
+      <span class="w-float wf5">✨</span>
+      <span class="w-float wf6">🌷</span>
+    </div>
+
+    <div class="welcome-dialog-card">
+      <div class="welcome-emblem" aria-hidden="true">
+        <div class="emblem-glow"></div>
+        <span class="emblem-icon">🎂</span>
+        <span class="emblem-sparkle s1">✦</span>
+        <span class="emblem-sparkle s2">💗</span>
+      </div>
+
+      <h1 class="welcome-dialog-title" id="welcomeDialogTitle">Hey Birthday Girl! 💗</h1>
+      <p class="welcome-dialog-lead">Someone has prepared something special for you...</p>
+      <p class="welcome-dialog-body">
+        Are you ready for a little birthday adventure filled with memories, surprises and lots of love?
+      </p>
+
+      <button type="button" class="btn primary welcome-ready-btn" id="welcomeReadyBtn">
+        <span>YES, I'M READY! 💗</span>
+      </button>
+
+      <p class="welcome-dialog-sub">Your little surprise journey awaits...</p>
+    </div>
+  </div>
+
+  <!-- Friendly Audio Fallback Banner (shown ONLY if browser blocks audio playback) -->
+  <div class="audio-fallback-bar" id="audioFallbackBar" role="status" aria-live="polite" hidden>
+    <span>♫ Your browser paused the music — tap to start your birthday song!</span>
+    <button type="button" class="pill accent-pill small-pill" id="audioFallbackBtn">PLAY MUSIC ♫</button>
+    <button type="button" class="audio-fallback-close" id="audioFallbackClose" aria-label="Dismiss music prompt">✕</button>
+  </div>
 
   <!-- Ambient Gradient Orbs & Starfield (visible in Starlight mode) -->
   <div class="ambient" aria-hidden="true">
@@ -100,6 +161,17 @@
 
       <button
         type="button"
+        class="pill icon-pill"
+        id="guideReplayBtn"
+        aria-label="How to explore: replay interactive guide"
+        title="How to explore?"
+      >
+        <span aria-hidden="true">🧭</span>
+        <span class="pill-label">Guide</span>
+      </button>
+
+      <button
+        type="button"
         class="pill accent-pill"
         id="sparkleBtn"
         aria-label="Launch celebration confetti"
@@ -151,10 +223,26 @@
 
         <div class="hero-meta" id="heroBadge">Celebrating You Today</div>
 
-        <a href="#cake" class="scroll-cue" aria-label="Scroll down to your birthday cake">
-          <span class="scroll-cue-text">Scroll down to start</span>
-          <span class="scroll-cue-arrow" aria-hidden="true">↓</span>
-        </a>
+        <!-- STEP 1: Large Beginner-Friendly Scroll Guidance Card -->
+        <div class="tut-card-wrap tut-card-wrap--hero" id="tutStepHome" hidden>
+          <div class="tut-card" role="region" aria-label="Step 1 tutorial: Scroll down">
+            <div class="tut-hand tut-hand--down" aria-hidden="true">
+              <span class="tut-hand-emoji">👇</span>
+              <span class="tut-hand-halo"></span>
+            </div>
+            <div class="tut-badge">LET'S BEGIN!</div>
+            <h2 class="tut-title">SCROLL DOWN TO BEGIN</h2>
+            <p class="tut-desc">Your first birthday surprise is waiting below! Slowly scroll down to see your cake.</p>
+            <div class="tut-arrow-bounce" aria-hidden="true">↓</div>
+            <div class="tut-actions">
+              <button type="button" class="btn primary tut-got-btn" data-tut-got="home">GOT IT! 💗</button>
+              <button type="button" class="tut-skip-btn" data-tut-skip="home">Skip</button>
+            </div>
+          </div>
+        </div>
+        <button type="button" class="tut-reopen-btn" id="reopenHomeTut" hidden>
+          <span>🧭 Show scroll tip</span>
+        </button>
       </div>
     </section>
 
@@ -166,9 +254,32 @@
         <p id="cakePrompt">
           Close your eyes, make a birthday wish, and blow into your microphone — or tap each candle flame!
         </p>
+        <button type="button" class="tut-reopen-btn" id="reopenCakeTut" hidden>
+          <span>🧭 Show me how again</span>
+        </button>
       </div>
 
       <div class="cake-stage card-glass">
+        <!-- STEP 2: Birthday Cake Tutorial Card (above candles, never blocks clicks) -->
+        <div class="tut-card-wrap" id="tutStepCake" hidden>
+          <div class="tut-card" role="region" aria-label="Cake instructions">
+            <div class="tut-card-emoji" aria-hidden="true">🎂</div>
+            <h3 class="tut-title">IT'S WISH TIME!</h3>
+            <p class="tut-desc">Look at the little candles on your cake. <strong>Tap each candle</strong> to blow it out!</p>
+            <p class="tut-extra" id="tutCakeMicCopy">
+              🎤 You can also blow into your microphone if you prefer! (Your browser will ask permission first — totally optional; tapping candles or "Blow All" always works.)
+            </p>
+            <div class="tut-actions">
+              <button type="button" class="btn primary tut-got-btn" data-tut-got="cake">GOT IT! 💗</button>
+              <button type="button" class="tut-skip-btn" data-tut-skip="cake">Skip</button>
+            </div>
+          </div>
+          <div class="tut-hand tut-hand--down" aria-hidden="true">
+            <span class="tut-hand-emoji">👇</span>
+            <span class="tut-hand-halo"></span>
+          </div>
+        </div>
+
         <div class="cake-toolbar">
           <div class="candle-counter" aria-live="polite">
             <span class="counter-dot" aria-hidden="true"></span>
@@ -205,26 +316,9 @@
           </div>
         </div>
 
-        <!-- Visual How-To Instruction Strip -->
-        <div class="guide-banner" id="cakeGuideBanner">
-          <div class="guide-chip">
-            <span class="guide-icon" aria-hidden="true">👆</span>
-            <span><strong>Tap</strong> any glowing flame to blow it out</span>
-          </div>
-          <span class="guide-divider" aria-hidden="true">or</span>
-          <div class="guide-chip">
-            <span class="guide-icon" aria-hidden="true">🎤</span>
-            <span>Tap <strong>Use Mic</strong> &amp; blow toward your phone</span>
-          </div>
-        </div>
-
         <!-- 3D Styled Birthday Cake -->
         <div class="cake-scene" role="group" aria-label="Interactive birthday cake with candles">
           <div class="cake-glow" id="cakeGlow" aria-hidden="true"></div>
-
-          <div class="floating-hint" id="cakeTapHint" aria-hidden="true">
-            <span class="hint-hand">👆</span> Tap a flame!
-          </div>
 
           <div class="cake-wrapper">
             <div class="candles-row" id="candlesRow">
@@ -255,7 +349,8 @@
 
         <!-- Celebration Reveal after all candles are blown out -->
         <div class="cake-celebration" id="cakeCelebration" hidden>
-          <h3 id="cakeCelebTitle">Wish locked in the stars ✨</h3>
+          <div class="tut-badge">✨ YOU DID IT! ✨</div>
+          <h3 id="cakeCelebTitle">Your birthday wish is ready! ✨</h3>
           <p id="cakeCelebMsg">
             Every single candle is out! May your secret wish come true in the sweetest way.
           </p>
@@ -281,10 +376,33 @@
         <p>
           Tap any polaroid to open the memory up close. Here's to every laugh, every 2 AM talk, and every adventure still waiting for us.
         </p>
+        <button type="button" class="tut-reopen-btn" id="reopenMemoriesTut" hidden>
+          <span>🧭 Show me how again</span>
+        </button>
       </div>
 
-      <div class="polaroid-grid" id="polaroidGrid">
-        <!-- Polaroids rendered dynamically from js/config.js -->
+      <div class="memories-stage">
+        <!-- STEP 3: Memories Tutorial Card -->
+        <div class="tut-card-wrap" id="tutStepMemories" hidden>
+          <div class="tut-card" role="region" aria-label="Memories instructions">
+            <div class="tut-card-emoji" aria-hidden="true">📸</div>
+            <h3 class="tut-title">TIME TO RELIVE SOME MEMORIES!</h3>
+            <p class="tut-desc">See these lovely pictures? <strong>Tap any photo</strong> below to open it!</p>
+            <p class="tut-extra">Once opened, swipe left or right (or tap Next) to see more memories!</p>
+            <div class="tut-actions">
+              <button type="button" class="btn primary tut-got-btn" data-tut-got="memories">GOT IT! 💗</button>
+              <button type="button" class="tut-skip-btn" data-tut-skip="memories">Skip</button>
+            </div>
+          </div>
+          <div class="tut-hand tut-hand--down" aria-hidden="true">
+            <span class="tut-hand-emoji">👇</span>
+            <span class="tut-hand-halo"></span>
+          </div>
+        </div>
+
+        <div class="polaroid-grid" id="polaroidGrid">
+          <!-- Polaroids rendered dynamically from js/config.js -->
+        </div>
       </div>
     </section>
 
@@ -294,9 +412,29 @@
         <div class="kicker" id="letterKicker">sealed with affection</div>
         <h2 id="letterHeading">A note from me to you</h2>
         <p id="letterSubtext">Tap the wax seal to break it open and read your birthday letter.</p>
+        <button type="button" class="tut-reopen-btn" id="reopenLetterTut" hidden>
+          <span>🧭 Show me how again</span>
+        </button>
       </div>
 
       <div class="envelope-stage">
+        <!-- STEP 4: Birthday Letter Tutorial Card -->
+        <div class="tut-card-wrap" id="tutStepLetter" hidden>
+          <div class="tut-card" role="region" aria-label="Letter instructions">
+            <div class="tut-card-emoji" aria-hidden="true">💌</div>
+            <h3 class="tut-title">A LITTLE LETTER FOR YOU!</h3>
+            <p class="tut-desc">There's something special written just for you. <strong>Tap the rose wax seal</strong> on the envelope to open your letter!</p>
+            <div class="tut-actions">
+              <button type="button" class="btn primary tut-got-btn" data-tut-got="letter">GOT IT! 💗</button>
+              <button type="button" class="tut-skip-btn" data-tut-skip="letter">Skip</button>
+            </div>
+          </div>
+          <div class="tut-hand tut-hand--down" aria-hidden="true">
+            <span class="tut-hand-emoji">👇</span>
+            <span class="tut-hand-halo"></span>
+          </div>
+        </div>
+
         <div class="envelope-container" id="envelopeContainer">
           <div class="envelope-closed" id="envelopeClosed">
             <div class="envelope-back"></div>
@@ -314,9 +452,6 @@
               <span class="wax-seal-icon" aria-hidden="true">♡</span>
               <span class="wax-seal-hint">Tap seal</span>
             </button>
-          </div>
-          <div class="action-hint" id="envelopeHint" aria-hidden="true">
-            <span class="hint-hand">👆</span> Tap the rose wax seal to break it open
           </div>
 
           <article class="letter-paper" id="letterPaper" hidden>
@@ -338,26 +473,48 @@
         <div class="kicker">little reminders</div>
         <h2 id="wishesHeading">The Bestie Wish Jar</h2>
         <p>Whenever you need a smile today (or any day), pull a glowing note from the jar.</p>
+        <button type="button" class="tut-reopen-btn" id="reopenWishesTut" hidden>
+          <span>🧭 Show me how again</span>
+        </button>
+      </div>
+
+      <!-- STEP 5: Wish Jar Tutorial Card -->
+      <div class="tut-card-wrap" id="tutStepWishes" hidden>
+        <div class="tut-card" role="region" aria-label="Wish jar instructions">
+          <div class="tut-card-emoji" aria-hidden="true">✨</div>
+          <h3 class="tut-title">A JAR FULL OF LITTLE REMINDERS!</h3>
+          <p class="tut-desc"><strong>Tap the glowing jar</strong> (or the "Pull a note" button) to discover a sweet message.</p>
+          <p class="tut-extra">Tap again anytime to pull another reminder — there are 8 notes inside!</p>
+          <div class="tut-actions">
+            <button type="button" class="btn primary tut-got-btn" data-tut-got="wishes">GOT IT! 💗</button>
+            <button type="button" class="tut-skip-btn" data-tut-skip="wishes">Skip</button>
+          </div>
+        </div>
+        <div class="tut-hand tut-hand--down" aria-hidden="true">
+          <span class="tut-hand-emoji">👇</span>
+          <span class="tut-hand-halo"></span>
+        </div>
       </div>
 
       <div class="jar-stage card-glass">
-        <button type="button" class="wish-jar-btn" id="wishJarBtn" aria-label="Pull a random note from the wish jar">
-          <span class="jar-lid" aria-hidden="true"></span>
-          <span class="jar-glass" aria-hidden="true">
-            <span class="jar-note n1">✦</span>
-            <span class="jar-note n2">♡</span>
-            <span class="jar-note n3">✨</span>
-            <span class="jar-note n4">🌸</span>
-          </span>
-          <span class="jar-cta">👆 Pull a note</span>
-        </button>
+        <div class="jar-interactive-col">
+          <button type="button" class="wish-jar-btn" id="wishJarBtn" aria-label="Pull a random note from the wish jar">
+            <span class="jar-lid" aria-hidden="true"></span>
+            <span class="jar-glass" aria-hidden="true">
+              <span class="jar-note n1">✦</span>
+              <span class="jar-note n2">♡</span>
+              <span class="jar-note n3">✨</span>
+              <span class="jar-note n4">🌸</span>
+            </span>
+            <span class="jar-cta">Pull a note</span>
+          </button>
+        </div>
 
         <div class="wish-card-display" aria-live="polite">
           <div class="wish-card-eyebrow" id="wishCounter">Note 1 of 8</div>
           <blockquote class="wish-quote" id="wishQuote">
             Tap the glowing jar to pull your first birthday reminder ✨
           </blockquote>
-          <div class="jar-subhint" aria-hidden="true">Keep tapping for a new note each time!</div>
         </div>
       </div>
     </section>
@@ -368,6 +525,26 @@
         <div class="kicker" id="giftKicker">one last surprise</div>
         <h2 id="giftHeading">There's a little gift for you</h2>
         <p id="giftSubtext">Go on — tap the present to unwrap your birthday voucher &amp; wish.</p>
+        <button type="button" class="tut-reopen-btn" id="reopenGiftTut" hidden>
+          <span>🧭 Show me how again</span>
+        </button>
+      </div>
+
+      <!-- STEP 6: Final Gift Tutorial Card -->
+      <div class="tut-card-wrap" id="tutStepGift" hidden>
+        <div class="tut-card" role="region" aria-label="Final gift instructions">
+          <div class="tut-card-emoji" aria-hidden="true">🎁</div>
+          <h3 class="tut-title">YOU'VE REACHED THE FINAL SURPRISE!</h3>
+          <p class="tut-desc">Something special is waiting inside this gift. <strong>Tap the gift box</strong> below to reveal your surprise!</p>
+          <div class="tut-actions">
+            <button type="button" class="btn primary tut-got-btn" data-tut-got="gift">GOT IT! 💗</button>
+            <button type="button" class="tut-skip-btn" data-tut-skip="gift">Skip</button>
+          </div>
+        </div>
+        <div class="tut-hand tut-hand--down" aria-hidden="true">
+          <span class="tut-hand-emoji">👇</span>
+          <span class="tut-hand-halo"></span>
+        </div>
       </div>
 
       <button
@@ -383,11 +560,8 @@
         <span class="gift-box" aria-hidden="true"></span>
       </button>
 
-      <div class="action-hint" id="giftHint" aria-hidden="true">
-        <span class="hint-hand">👆</span> Tap the gift box to unwrap your surprise
-      </div>
-
       <div class="surprise" id="surpriseCard" hidden>
+        <div class="tut-badge">🎉 SURPRISE UNWRAPPED! 🎉</div>
         <h3 id="surpriseTitle">Your Birthday Wish &amp; Bestie Voucher ✨</h3>
         <p id="surpriseMessage"></p>
         <div class="voucher-ticket" id="voucherTicket"></div>
@@ -430,9 +604,22 @@
           <span>Replay Journey from Start</span>
           <span aria-hidden="true">↺</span>
         </button>
+        <button type="button" class="btn secondary" id="finaleGuideBtn">
+          <span>How to Explore?</span>
+          <span aria-hidden="true">🧭</span>
+        </button>
       </div>
     </section>
   </main>
+
+  <!-- Reusable Scroll Guidance Floating Pill (appears only when user needs a scroll nudge) -->
+  <div class="scroll-guide" id="scrollGuide" hidden aria-hidden="true">
+    <div class="scroll-guide-bubble">
+      <span class="scroll-guide-hand">👇</span>
+      <span class="scroll-guide-text" id="scrollGuideText">Scroll down to discover your first surprise!</span>
+      <span class="scroll-guide-arrow">↓</span>
+    </div>
+  </div>
 
   <footer class="footer" role="contentinfo">
     <p id="footerText">made with ♡, just for Sugar Ball</p>
@@ -492,6 +679,7 @@
   <script src="./js/config.js" defer></script>
   <script src="./js/confetti.js" defer></script>
   <script src="./js/audio.js" defer></script>
+  <script src="./js/tutorial.js" defer></script>
   <script src="./js/cake.js" defer></script>
   <script src="./js/app.js" defer></script>
 </body>
