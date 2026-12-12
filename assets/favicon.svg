@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#ffd5e5"/>
+      <stop offset="55%" stop-color="#f5a9c5"/>
+      <stop offset="100%" stop-color="#c9a7eb"/>
+    </linearGradient>
+    <linearGradient id="flame" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fff7b2"/>
+      <stop offset="65%" stop-color="#ffb347"/>
+      <stop offset="100%" stop-color="#ff6f91"/>
+    </linearGradient>
+  </defs>
+  <rect width="128" height="128" rx="34" fill="url(#bg)"/>
+  <!-- Candle -->
+  <rect x="59" y="34" width="10" height="24" rx="4" fill="#fff8fa"/>
+  <path d="M64 14 C69 22, 72 27, 64 33 C56 27, 59 22, 64 14 Z" fill="url(#flame)"/>
+  <!-- Cake body -->
+  <rect x="28" y="56" width="72" height="44" rx="14" fill="#fff8fa"/>
+  <path d="M28 68 Q40 78 52 68 T76 68 T100 68 L100 58 Q100 54 90 54 L38 54 Q28 54 28 58 Z" fill="#f089b0"/>
+  <!-- Sparkles -->
+  <circle cx="24" cy="30" r="3.5" fill="#fff8fa" opacity="0.9"/>
+  <circle cx="104" cy="36" r="2.8" fill="#fff8fa" opacity="0.85"/>
+  <circle cx="106" cy="94" r="3" fill="#fff8fa" opacity="0.8"/>
+</svg>

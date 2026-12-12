@@ -1,0 +1,17 @@
+{
+  "name": "Happy Birthday, Sugar Ball",
+  "short_name": "Sugar Ball 💗",
+  "description": "An interactive birthday celebration website with a blowable candle cake, wax-seal letter, polaroid memories, and music box.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#fff8f7",
+  "theme_color": "#f5a9c5",
+  "icons": [
+    {
+      "src": "./assets/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
