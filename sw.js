@@ -1,4 +1,4 @@
-const CACHE_NAME = "sugarball-birthday-v3";
+const CACHE_NAME = "sugarball-birthday-v4";
 const ASSETS = [
   "./",
   "./index.html",
@@ -10,8 +10,13 @@ const ASSETS = [
   "./js/config.js",
   "./js/confetti.js",
   "./js/audio.js",
+  "./js/state/navigation.js",
   "./js/tutorial.js",
   "./js/cake.js",
+  "./js/screens/memoriesScreen.js",
+  "./js/screens/letterScreen.js",
+  "./js/screens/wishJarScreen.js",
+  "./js/screens/giftScreen.js",
   "./js/app.js",
 ];
 
