@@ -108,7 +108,7 @@ window.BIRTHDAY_CONFIG = {
     salutation: "Dear Sugar Ball,",
     paragraphs: [
       "Happy birthday to one of the sweetest, brightest, most irreplaceable people in my life! 💕",
-      "I'm genuinely grateful for every single moment we've shared — the uncontrollable laughs, the late-night voice notes, the tiny adventures, and all the times you made an ordinary day feel warm and bright.",
+      "I'm genuinely grateful for every single moment we've shared — the uncontrollable laughs, the sweet moments, the motivational talks, and all the times you made an ordinary day feel warm and bright.",
       "I hope this new chapter brings you the kind of happiness that stays, the courage to chase every wild dream on your vision board, people who cherish you deeply, and countless reasons to smile.",
       "Never stop being your wonderfully unique, kind, and radiant self. Keep shining, keep laughing, and keep collecting beautiful memories. And here's to making many more unforgettable ones together!",
       "Today, tomorrow, and always — you deserve all the good things. 🌸",
@@ -145,6 +145,6 @@ window.BIRTHDAY_CONFIG = {
     body:
       "Thank you for being part of so many lovely moments. Here's to another chapter filled with laughter, adventures, and memories we'll still be laughing about years from now.",
     closingLine: "Happy Birthday once again! 🎂",
-    footerText: "made with ♡, just for Sugar Ball",
+    footerText: "Made with ♡, just for Sugar Ball",
   },
 };
